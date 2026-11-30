@@ -4,6 +4,22 @@
 
 **Live Demo (AWS CloudFront HTTPS):** https://d1vz98tnlhvlbi.cloudfront.net
 
+---
+
+## Screenshots & Design Reference
+
+### Customer Khata & Trust Status
+![KuralKhata Customer Khata Directory](docs/screenshots/customer-khata.png)
+
+### Stamped PNG Bills & Offline UPI QR
+![KuralKhata Bills and UPI QR](docs/screenshots/bills-upi-qr.png)
+
+### Daily Hisab & Gala Reconciliation
+![KuralKhata Daily Hisab](docs/screenshots/daily-hisab.png)
+
+### UI Design Reference
+![KuralKhata Design Reference](docs/screenshots/design-reference.jpg)
+
 KuralKhata lets shopkeepers record credit sales, cash settlements, split bills, and daily shop expenses (*selavu*) hands-free using **Tamil (`ta-IN`)**, **Tanglish**, or **Indian English (`en-IN`)**—with **zero API keys**, **zero build steps**, and **100% offline-capable browser execution**.
 
 ---
