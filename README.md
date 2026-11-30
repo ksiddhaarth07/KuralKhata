@@ -44,30 +44,43 @@ KuralKhata lets shopkeepers record credit sales, cash settlements, split bills, 
 
 ### 1. Live Voice Terminal (`ta-IN` & `en-IN`)
 - **Bilingual Voice Input:** Supports Tamil (`ta-IN`) and Indian English (`en-IN`) via browser-native Web Speech API (`SpeechRecognition`) with live interim transcription.
-- **Hands-Free Counter Controls:** Tap to speak, hold **Spacebar**, or toggle **Continuous Counter Mode (ON/OFF)** for back-to-back entries, paired with a live microphone volume level meter and active-listening waveform.
-- **Multi-Hypothesis & Phonetic Correction:** Evaluates top speech alternatives (`maxAlternatives = 5`) and normalizes Tamil/Tanglish/English number words, grocery terms, and common ASR mishearings.
-- **Self-Learning Voice Aliases:** Saves corrected customer name pronunciations in `localStorage` so future spoken entries auto-match accurately.
-- **Spoken Audio Confirmation:** Reads back saved entries, balance answers, and undo confirmations aloud via `speechSynthesis`.
+- **6-State Visual Machine:** Explicit `READY`, `LISTENING`, `PROCESSING`, `CONFIRMATION`, `SUCCESS`, and `ERROR` badges with live microphone permission status (`GRANTED` / `PROMPT` / `DENIED` via `navigator.permissions`) and real-time detected language indicator (`EN-IN` vs. `தமிழ் / Tanglish`).
+- **Hands-Free Counter Controls:** Tap to speak, hold **Spacebar**, or toggle **Continuous Counter Mode (ON/OFF)** (auto-rearms mic 1.5s after TTS readback) for back-to-back entries, paired with a live `AudioContext` microphone volume level meter, active-listening waveform, and silence auto-stop timer.
+- **Multi-Hypothesis & Phonetic Correction:** Evaluates top 5 speech alternatives (`maxAlternatives = 5`), normalizes Tamil/Tanglish/English number words and grocery terms, separates unit quantities (`500 g`, `2 kg`) from rupee totals, and applies **Levenshtein distance (`<= 2`)** fuzzy customer matching.
+- **Self-Learning Voice Aliases:** Saves corrected customer name pronunciations (`kk_learned_aliases` in `localStorage`) so future spoken entries auto-match accurately.
+- **Spoken Audio Confirmation:** Reads back saved entries, credit-limit alerts, balance answers, and undo confirmations aloud via `speechSynthesis`.
 
 ### 2. Optimistic Voice Execution & Smart NLP
-- **Optimistic 3.5-Second Auto-Commit:** High-confidence voice entries save immediately with a 3.5-second visual countdown bar and inline **Edit / Hold** option; low-confidence entries pause in a structured Confirmation Preview (**Confirm**, **Edit**, **Cancel**).
-- **Supported Voice Intents:**
+- **Optimistic 3.5-Second Auto-Commit:** High-confidence entries (`>= 75%`) save immediately with a 3.5-second visual countdown bar and inline **Hold / Edit** option; low-confidence entries (`< 75%`) pause in a structured **Confirmation Preview** (**Customer**, **Amount**, **Type**, **Description** with `✓ Confirm`, `✎ Edit`, `✕ Cancel`, plus voice confirmation `"Yes"` / `"Confirm"` / `"Aama"`).
+- **One-Tap Inline Token Correction:** Click `Customer ✎`, `CREDIT ⇄ PAID`, or `₹Amount ✎` (with `-10` / `+10` / `+50` nudge buttons) on the receipt card to fix any field atomically without re-speaking.
+- **11 Supported Voice Intents:**
   - **Credit Sale (`CREDIT`):** Extracts customer name, itemized groceries with Indian units (`kg`, `litre`, `packet`), and rupee total.
   - **Cash Settlement (`PAID`):** Deducts payments received from a customer's pending balance.
-  - **Split Payment (`SPLIT`):** Logs partial cash collected and remaining credit in one spoken sentence.
-  - **Shop Expense (`EXPENSE` / Selavu):** Logs daily cash drawer expenses and deducts them from Net Gala Cash.
-  - **Balance Query (`QUERY_BALANCE`):** Answers spoken balance checks (e.g., `"What is Murugan's balance?"` / `"Murugan evlo kadan?"`) without creating a transaction.
+  - **Split Payment (`SPLIT`):** Logs partial cash collected and remaining credit in one spoken sentence (`"Murugan 340 bill 200 cash paid balance credit"`).
+  - **Change Calculator (`CHANGE`):** Computes counter change aloud (`"340 bill 500 note given"` → `"Give back 160 rupees change"`).
+  - **Shop Expense (`EXPENSE` / Selavu):** Logs daily cash drawer expenses (`"Expense 300 rupees milk delivery"`) and deducts them from Net Gala Cash.
+  - **Price Book Rate (`SET_RATE`):** Sets item unit rates by voice (`"Set rice rate 60 rupees per kilo"`) and auto-calculates totals when rupee amounts are omitted.
+  - **Customer Onboarding (`ADD_CUSTOMER`):** Registers new customers and optional 10-digit Indian mobile numbers by voice (`"Add customer Karthik 9876543210"`).
+  - **Balance Query (`QUERY_BALANCE`):** Answers spoken balance checks (`"What is Murugan's balance?"` / `"Murugan evlo kadan?"`) without creating a transaction.
+  - **WhatsApp Reminder & Statement (`SEND_REMINDER`, `STATEMENT`):** Opens pre-filled WhatsApp payment nudges or itemized mini-statements directly.
+  - **End-of-Day Summary (`SUMMARY`):** Speaks full daily credit, cash, *selavu* expenses, net gala cash, and market *udhaar* (`"Today's summary"` / `"Innaiku hisab enna?"`).
   - **Voice & 1-Click Undo (`UNDO`):** Reverts the most recent transaction and restores the exact previous balance.
 
 ### 3. Four-Page Neobrutalist Workspace
-- **Dashboard (`index.html`):** Displays KPI cards (**Today's Credit**, **Cash Collected**, **Total Market Udhaar**), **Today's Activity** bar chart, **Quick Actions** triggers, and **Today's Business Snapshot** (**Total Sales**, **Transactions**, **Expenses (Selavu)**, **Net Gala Cash**).
-- **Customer Khata (`customers.html`):** Customer directory with voice/form onboarding (name, 10-digit mobile number, credit limit), credit limit alerts, 1-tap full balance settlement, and WhatsApp payment reminders / mini-statements.
-- **Bills & UPI QR (`receipts.html`):** Filterable transaction log with `<canvas>` stamped digital bill PNG generation, scannable `upi://pay` QR codes, and direct `wa.me` WhatsApp receipt links.
-- **Daily Hisab (`analytics.html`):** End-of-day gala cash reconciliation, editable **Item Price Book** (auto-calculates known item rates), learned voice alias manager, and 1-click **CSV / JSON** export.
+- **Dashboard (`index.html`):**
+  - KPI cards (**Today's Credit**, **Cash Collected**, **Total Market Udhaar**) with `en-IN` rupee formatting.
+  - **Today's Activity** bar chart with `Today` / `Last 7 Days` / `All Time` date-range filtering, `₹` Y-axis scaling, hover tooltips, and clean empty states.
+  - **Quick Actions** 2×2 triggers, **Today's Business Snapshot** (**Total Sales**, **Transactions**, **Expenses (Selavu)**, **Net Gala Cash**), and searchable/clickable **Recent Transactions** (`Ctrl + K` global search).
+- **Customer Khata (`customers.html`):** Overlapping customer avatar stack, live search, voice/form onboarding (name, 10-digit mobile, credit limit), **Smart Customer Intelligence** (`Total Credit`, `Total Paid`, `Last Payment`, `Transactions`, `PAID` / `PENDING` / `OVERDUE` badges), 1-tap `SETTLE`, and WhatsApp `REMIND` / `STATEMENT` links.
+- **Bills & UPI QR (`receipts.html`):** Filterable transaction log (`ALL`, `CREDIT ONLY`, `PAID ONLY`, `SPLIT BILLS`), `<canvas>` stamped digital bill PNG generator with scannable offline `upi://pay` QR codes (`qr.js`), `⬇ DOWNLOAD PNG`, and `SHARE BILL` via Web Share API.
+- **Daily Hisab (`analytics.html`):** End-of-day gala cash reconciliation, **Top Customers by Balance**, **Shop Expenses (Selavu)** log, editable **Item Price Book**, **Learned Voice Aliases** manager, and 1-click **CSV / JSON** export.
+- **Shop & UPI Payment Settings:** Inline editable Shop Name & UPI ID (`shopkeeper@upi`) persisted in `localStorage` and embedded into all receipts, QR codes, and WhatsApp links.
 
-### 4. Zero-Key Architecture & Deployment
+### 4. Zero-Key Architecture, Security & PWA Deployment
 - **100% Client-Side Persistence:** Runs entirely in the browser using `localStorage` with zero external API keys, databases, or login walls.
-- **Docker & Static Cloud Hosting Ready:** Packaged with `Dockerfile`, `nginx.conf`, and `docker-compose.yml` (port `8080`) as well as direct static hosting on **AWS S3 + CloudFront**.
+- **Offline PWA Support:** Includes `manifest.json`, `icon.svg`, and `sw.js` Service Worker (`display: standalone`) for installable counter-tablet/desktop use.
+- **Security & Accessibility:** `escapeHTML()` sanitization on all dynamic DOM renders, strict `Content-Security-Policy` (`script-src 'self'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `:focus-visible` keyboard outlines, and `prefers-reduced-motion`-safe scroll parallax.
+- **Docker & Static Cloud Hosting Ready:** Packaged with `Dockerfile`, `nginx.conf`, and `docker-compose.yml` (port `8080`) as well as live static HTTPS hosting on **AWS S3 + CloudFront**.
 
 ---
 
