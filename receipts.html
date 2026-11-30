@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFE66D" />
+  <title>KuralKhata — Stamped Bills &amp; UPI QR</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body data-page="receipts">
+  <div id="appFrame" class="app-frame"></div>
+
+  <template id="pageContent">
+    <section class="card">
+      <div class="card-header">
+        <h2>STAMPED DIGITAL BILLS &amp; UPI QR</h2>
+        <div class="btn-group">
+          <button class="btn btn-secondary filter-pill" data-filter="ALL" type="button">ALL</button>
+          <button class="btn filter-pill" data-filter="CREDIT" type="button">CREDIT ONLY</button>
+          <button class="btn filter-pill" data-filter="PAID" type="button">PAID ONLY</button>
+          <button class="btn filter-pill" data-filter="SPLIT" type="button">SPLIT BILLS</button>
+        </div>
+      </div>
+      <div id="receiptHistoryList"></div>
+    </section>
+
+    <section class="card" style="background: var(--mint);">
+      <div class="card-header">
+        <h2>PHOTO RECEIPT PREVIEW (PNG + QR)</h2>
+        <div class="btn-group">
+          <button id="downloadPngBtn" class="btn btn-secondary" type="button">⬇ DOWNLOAD PNG</button>
+          <button id="sharePngBtn" class="btn btn-purple" type="button">SHARE BILL</button>
+        </div>
+      </div>
+      <div class="bill-canvas-wrap">
+        <canvas id="stampedBillCanvas" class="bill-canvas" aria-label="Stamped Digital Receipt"></canvas>
+      </div>
+    </section>
+  </template>
+
+  <script src="storage.js"></script>
+  <script src="parser.js"></script>
+  <script src="voice.js"></script>
+  <script src="qr.js"></script>
+  <script src="layout.js?v=8"></script>
+</body>
+</html>

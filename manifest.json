@@ -1,0 +1,17 @@
+{
+  "name": "KuralKhata — Voice Kirana Ledger",
+  "short_name": "KuralKhata",
+  "description": "Voice-first digital credit (kadan/udhaar) ledger and UPI receipt generator for Tamil Nadu kirana stores.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFDF5",
+  "theme_color": "#FFE66D",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

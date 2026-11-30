@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFE66D" />
+  <title>KuralKhata — Customer Khata</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body data-page="customers">
+  <div id="appFrame" class="app-frame"></div>
+
+  <template id="pageContent">
+    <section class="card">
+      <div class="card-header">
+        <h2>CUSTOMER KHATA DIRECTORY</h2>
+        <div id="custAvatarHeader"></div>
+      </div>
+      <input id="custSearchInput" class="form-input" style="width:100%;" type="search" placeholder="Search customer by name..." aria-label="Search customer" />
+    </section>
+
+    <section class="card" style="background: var(--purple);">
+      <div class="card-header">
+        <h2>ADD CUSTOMER (OR SPEAK ON RIGHT)</h2>
+      </div>
+      <div class="form-grid">
+        <input id="newCustName" class="form-input" type="text" placeholder="Customer Name (e.g., Karthik)" />
+        <input id="newCustPhone" class="form-input mono" type="tel" maxlength="10" placeholder="10-digit Mobile (optional)" />
+        <input id="newCustLimit" class="form-input mono" type="number" min="100" value="1500" placeholder="Credit Limit ₹1500" />
+      </div>
+      <button id="addCustFormBtn" class="btn btn-secondary" type="button">+ ADD CUSTOMER TO KHATA</button>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>CUSTOMER BALANCES &amp; TRUST STATUS</h2>
+      </div>
+      <div id="customerDirectoryList"></div>
+    </section>
+  </template>
+
+  <script src="storage.js"></script>
+  <script src="parser.js"></script>
+  <script src="voice.js"></script>
+  <script src="qr.js"></script>
+  <script src="layout.js?v=8"></script>
+</body>
+</html>

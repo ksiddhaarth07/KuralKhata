@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFE66D" />
+  <title>KuralKhata — Daily Hisab &amp; Price Book</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body data-page="analytics">
+  <div id="appFrame" class="app-frame"></div>
+
+  <template id="pageContent">
+    <section class="card">
+      <div class="card-header">
+        <h2>END-OF-DAY GALA RECONCILIATION</h2>
+        <button id="speakHisabBtn" class="btn btn-secondary" type="button">READ TODAY'S HISAB</button>
+      </div>
+      <div class="hisab-grid">
+        <div class="hisab-card hisab-credit">
+          <div>
+            <span class="hisab-label">NEW CREDIT GIVEN</span>
+            <strong id="galaCredit" class="mono hisab-val">₹0</strong>
+          </div>
+        </div>
+        <div class="hisab-card hisab-paid">
+          <div>
+            <span class="hisab-label">CASH RECEIVED</span>
+            <strong id="galaPaid" class="mono hisab-val">₹0</strong>
+          </div>
+        </div>
+        <div class="hisab-card hisab-udhaar">
+          <div>
+            <span class="hisab-label">TOTAL OUTSTANDING</span>
+            <strong id="galaUdhaar" class="mono hisab-val">₹0</strong>
+          </div>
+        </div>
+      </div>
+      <div class="hisab-grid" style="margin-top:12px;">
+        <div class="hisab-card" style="background:var(--surface);">
+          <div>
+            <span class="hisab-label">TOTAL SALES TODAY</span>
+            <strong id="galaTotalSales" class="mono hisab-val">₹0</strong>
+          </div>
+        </div>
+        <div class="hisab-card" style="background:var(--mustard);">
+          <div>
+            <span class="hisab-label">EXPENSES (SELAVU)</span>
+            <strong id="galaExpenses" class="mono hisab-val">₹0</strong>
+          </div>
+        </div>
+        <div class="hisab-card" style="background:var(--mint);">
+          <div>
+            <span class="hisab-label">NET GALA CASH (<span id="galaTxCount">0</span> TX)</span>
+            <strong id="galaNetCash" class="mono hisab-val">₹0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>TOP CUSTOMERS BY BALANCE</h2>
+      </div>
+      <div id="topCustomersList"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>TODAY'S SHOP EXPENSES (SELAVU)</h2>
+        <span class="badge badge-idle">SAY "EXPENSE 300 MILK"</span>
+      </div>
+      <div id="expenseList"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>SMART ITEM PRICE BOOK</h2>
+        <span class="badge badge-idle">AUTO-LEARNS FROM VOICE</span>
+      </div>
+      <div id="priceBookList"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>LEARNED VOICE ALIASES</h2>
+      </div>
+      <div id="aliasList"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>DATA BACKUP &amp; DEMO CONTROLS</h2>
+      </div>
+      <div class="btn-group">
+        <button id="exportCsvBtn" class="btn btn-mint" type="button">⬇ EXPORT CSV</button>
+        <button id="exportJsonBtn" class="btn btn-secondary" type="button">⬇ EXPORT JSON BACKUP</button>
+        <button id="resetDemoBtn" class="btn btn-danger" type="button">RESET DEMO DATA</button>
+      </div>
+    </section>
+  </template>
+
+  <script src="storage.js"></script>
+  <script src="parser.js"></script>
+  <script src="voice.js"></script>
+  <script src="qr.js"></script>
+  <script src="layout.js?v=8"></script>
+</body>
+</html>

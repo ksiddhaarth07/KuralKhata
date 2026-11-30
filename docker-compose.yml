@@ -1,0 +1,8 @@
+services:
+  kural-khata:
+    build:
+      context: .
+    container_name: kural-khata-app
+    ports:
+      - "8080:80"
+    restart: unless-stopped
