@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kural-khata-v8';
+const CACHE_NAME = 'kural-khata-v9';
 const ASSETS = [
   './',
   './index.html',

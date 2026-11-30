@@ -1020,6 +1020,33 @@ const KuralApp = (() => {
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => initPage(document.body.dataset.page || 'counter'));
+  function initParallax() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY || window.pageYOffset || 0;
+      document.body.style.backgroundPosition = `0px ${Math.round(-y * 0.18)}px`;
+
+      const printer = document.querySelector('.pos-printer-art');
+      const logo = document.querySelector('.brand-logo-svg');
+      const mega = document.getElementById('megaphoneSlot');
+      if (printer) printer.style.transform = `translate3d(0, ${Math.round(y * -0.06)}px, 0)`;
+      if (logo) logo.style.transform = `translate3d(0, ${Math.round(y * 0.04)}px, 0)`;
+      if (mega) mega.style.transform = `translate3d(0, ${Math.round(y * -0.05)}px, 0)`;
+    };
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initPage(document.body.dataset.page || 'counter');
+    initParallax();
+  });
   return { escapeHTML, formatINR, initPage };
 })();
