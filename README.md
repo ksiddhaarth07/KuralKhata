@@ -1,8 +1,24 @@
+
 # KuralKhata
 
 **Voice-First Digital Credit (*Kadan / Udhaar*) Ledger & Instant Receipt Generator for Neighborhood Kirana / Maligai Stores**
 
 **Live Demo (AWS CloudFront HTTPS):** https://d1vz98tnlhvlbi.cloudfront.net
+
+---
+
+## Problem Statement
+
+Across India—and especially in neighborhood *maligai* and *kirana* stores across Tamil Nadu—millions of small shopkeepers still manage daily credit (*kadan* / *udhaar*) in **handwritten paper notebooks**. During peak morning and evening rush hours, this creates four major problems:
+
+1. **Hands-Busy Counter Friction:** Shopkeepers are weighing rice, pouring oil, and packing bags—they cannot stop to type customer names, item weights, and rupee totals into complex form-based accounting apps.
+2. **Language & Accent Barrier:** Most billing tools are English-only and fail when shopkeepers speak natural **Tamil**, **Tanglish** (code-mixed Tamil + English, e.g., *"Murugan 2 kilo arisi 250 ruba kadan"*), or **Indian English**.
+3. **Revenue Leakage & Forgotten Entries:** Missed notebook entries, mental math errors on split cash + credit payments, unlogged daily cash drawer expenses (*selavu*), and awkwardness around reminding customers for overdue *udhaar* silently drain working capital.
+4. **Connectivity & Cost Barriers:** Small counters inside concrete buildings often face patchy mobile data and cannot afford paid SaaS subscriptions or cloud API setups.
+
+### How KuralKhata Solves It
+
+**KuralKhata** turns a single spoken sentence in **Tamil (`ta-IN`)** or **Indian English (`en-IN`)** into a verified ledger entry, updated customer balance, scannable UPI QR bill, and WhatsApp receipt—running **100% in the browser** with **zero API keys**, **zero login walls**, and **zero backend cost**.
 
 ---
 
