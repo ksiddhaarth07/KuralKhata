@@ -2,6 +2,8 @@
 
 **Voice-First Digital Credit (*Kadan / Udhaar*) Ledger & Instant Receipt Generator for Neighborhood Kirana / Maligai Stores**
 
+**Live Demo (AWS CloudFront HTTPS):** https://d1vz98tnlhvlbi.cloudfront.net
+
 KuralKhata lets shopkeepers record credit sales, cash settlements, split bills, and daily shop expenses (*selavu*) hands-free using **Tamil (`ta-IN`)**, **Tanglish**, or **Indian English (`en-IN`)**—with **zero API keys**, **zero build steps**, and **100% offline-capable browser execution**.
 
 ---
